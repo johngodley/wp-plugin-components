@@ -142,8 +142,9 @@ export default function DatePicker( {
 		}
 	};
 
-	const handleTimeChange = ( field: 'hours' | 'minutes', value: number ) => {
-		const newTime = { ...timeValue, [ field ]: value };
+	// Both are set together, as one change would otherwise be made from the old value of the other
+	const handleTimeChange = ( hours: number, minutes: number ) => {
+		const newTime = { hours, minutes };
 		setTimeValue( newTime );
 
 		if ( selected ) {
@@ -201,8 +202,7 @@ export default function DatePicker( {
 					) }` }
 					onChange={ ( e ) => {
 						const [ hours, minutes ] = e.target.value.split( ':' ).map( Number );
-						handleTimeChange( 'hours', hours || 0 );
-						handleTimeChange( 'minutes', minutes || 0 );
+						handleTimeChange( hours || 0, minutes || 0 );
 					} }
 					disabled={ disabled }
 				/>
@@ -241,7 +241,8 @@ export default function DatePicker( {
 				ref={ inputRef }
 				type="text"
 				value={ formatDate( selected ?? null ) }
-				onClick={ () => ! disabled && setIsOpen( ! isOpen ) }
+				// Focus has already opened it, so toggling here would close it again
+				onClick={ () => ! disabled && setIsOpen( true ) }
 				onFocus={ () => ! disabled && setIsOpen( true ) }
 				readOnly
 				disabled={ disabled }
