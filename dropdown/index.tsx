@@ -9,6 +9,8 @@ type Valign = 'top' | 'bottom';
 type ToggleEvent = Event | React.MouseEvent | React.KeyboardEvent;
 
 type DropdownProps = {
+	/** Element wrapping the toggle. Use 'span' inside running text so copying it adds no line breaks */
+	as?: 'div' | 'span';
 	className?: string;
 	align?: Align;
 	valign?: Valign;
@@ -23,6 +25,7 @@ type DropdownProps = {
 function Dropdown( props: DropdownProps ) {
 	const {
 		renderContent,
+		as: Wrapper = 'div',
 		className,
 		renderToggle,
 		align = 'left',
@@ -34,7 +37,7 @@ function Dropdown( props: DropdownProps ) {
 	} = props;
 	const [ isShowing, setShowing ] = useState( false );
 	const [ togglePosition, setTogglePosition ] = useState< ReturnType< typeof getPopoverPosition > | null >( null );
-	const toggleRef = useRef< HTMLDivElement | null >( null );
+	const toggleRef = useRef< HTMLElement | null >( null );
 
 	const toggleDropdown = ( ev?: ToggleEvent ) => {
 		if ( ! toggleRef.current ) {
@@ -59,12 +62,14 @@ function Dropdown( props: DropdownProps ) {
 
 	return (
 		<>
-			<div
+			<Wrapper
 				className={ clsx( 'wpl-popover__toggle', className, disabled && 'wpl-popover__toggle__disabled' ) }
-				ref={ toggleRef }
+				ref={ ( element: HTMLElement | null ) => {
+					toggleRef.current = element;
+				} }
 			>
 				{ renderToggle( isShowing, toggleDropdown ) }
-			</div>
+			</Wrapper>
 
 			{ isShowing && togglePosition && (
 				<Popover
