@@ -1,5 +1,5 @@
 import { MouseEvent, KeyboardEvent } from 'react';
-import Highlighter from 'react-highlight-words';
+import { HighlightText } from '../../lib/highlight-text';
 import type { SelectOption } from './types';
 
 type DropdownSuggestionsProps = {
@@ -33,7 +33,7 @@ function DropdownSuggestions( { options, value, onSelect, onClose }: DropdownSug
 						onClick={ ( ev ) => onClick( ev, item ) }
 						onKeyDown={ ( ev ) => onKeyDown( ev, item ) }
 					>
-						<Highlighter searchWords={ [ value ] } textToHighlight={ item.title } autoEscape />
+						<HighlightText text={ item.title } searchWords={ [ value ] } />
 					</button>
 				</li>
 			) ) }

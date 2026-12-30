@@ -52,8 +52,9 @@ body.wpl-modal_shown {
 		background: $white;
 		opacity: 1;
 
-		border: 1px solid #e2e4e7;
-		box-shadow: 0 3px 30px rgba(25, 30, 35, 0.2);
+		border: none;
+		border-radius: 12px;
+		box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
 		transition: height 0.05s ease;
 
@@ -62,6 +63,7 @@ body.wpl-modal_shown {
 		max-height: 90%;
 		min-width: 60%;
 		margin: 0 auto;
+		overflow: hidden;
 
 		h1 {
 			margin: 0 !important;
@@ -69,17 +71,42 @@ body.wpl-modal_shown {
 		}
 	}
 
-	.wpl-modal_close button {
+	.wpl-modal_close {
 		position: absolute;
-		top: 0;
-		right: 0;
-		padding-top: 10px;
-		padding-right: 10px;
+		top: 12px;
+		right: 12px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
 		border: none;
-		background-color: $white;
-		border-radius: 2px;
+		background-color: transparent;
+		border-radius: 6px;
 		cursor: pointer;
 		z-index: 10001;
+		color: $gray-700;
+		transition: all 0.2s ease;
+
+		&:hover {
+			background-color: $gray-200;
+			color: $gray-900;
+		}
+
+		&:focus {
+			outline: 2px solid #2271b1;
+			outline-offset: 2px;
+		}
+
+		&:active {
+			background-color: $gray-300;
+		}
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
 	}
 }
 

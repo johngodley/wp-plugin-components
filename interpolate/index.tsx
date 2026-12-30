@@ -12,7 +12,7 @@ export default function createInterpolateElement(
 ): React.ReactElement< any, string | React.JSXElementConstructor< any > > | string {
 	try {
 		return coreInterpolate( text.replace( /\{\{/g, '<' ).replace( /\}\}/g, '>' ), components );
-	} catch ( e ) {
+	} catch {
 		return text;
 	}
 }

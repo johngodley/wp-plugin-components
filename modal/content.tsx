@@ -1,10 +1,7 @@
-/**
- * External dependencies
- */
-
 import type { ReactNode } from 'react';
 import ClickOutside from '../click-outside';
 import clsx from 'clsx';
+import XMarkIcon from '../icons/x-mark';
 
 /**
  * onClose callback.
@@ -34,11 +31,9 @@ function ModalContent( { onClose, children, className }: ModalContentProps ) {
 	return (
 		<ClickOutside className="wpl-click-outside" onOutside={ onOutside }>
 			<div className={ clsx( 'wpl-modal_content', className ) }>
-				<div className="wpl-modal_close">
-					<button type="button" onClick={ onClose }>
-						&#x2716;
-					</button>
-				</div>
+				<button type="button" className="wpl-modal_close" onClick={ onClose } aria-label="Close">
+					<XMarkIcon />
+				</button>
 
 				{ children }
 			</div>

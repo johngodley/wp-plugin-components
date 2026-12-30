@@ -10,6 +10,18 @@ type DropdownMenuProps = {
 };
 
 function DropdownMenu( { menu, align = 'right', disabled = false }: DropdownMenuProps ) {
+	const setMenuRef = ( element: HTMLUListElement | null ) => {
+		if ( element ) {
+			// Use setTimeout to ensure FocusLock has initialized
+			setTimeout( () => {
+				const firstButton = element.querySelector( 'button, a' ) as HTMLElement;
+				if ( firstButton ) {
+					firstButton.focus();
+				}
+			}, 0 );
+		}
+	};
+
 	return (
 		<Dropdown
 			align={ align }
@@ -34,6 +46,7 @@ function DropdownMenu( { menu, align = 'right', disabled = false }: DropdownMenu
 
 				return (
 					<ul
+						ref={ setMenuRef }
 						className="wpl-dropdownmenu__menu"
 						role="menu"
 						tabIndex={ -1 }
